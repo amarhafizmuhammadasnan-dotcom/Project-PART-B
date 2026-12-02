@@ -1,123 +1,90 @@
 #include <iostream>
-#include <string>
 #include <limits>
-#include "MentalHealth.h"
+#include <string>
+#include "DoublyLinkedList.h"
 
 using namespace std;
 
 int main()
 {
-    MentalHealth journal;
+    DoublyLinkedList session;
 
-    // Hard-coded initial journal entries
-    journal.InsertRight(
-        new WellnessNode(101, "Happy",
-                         "I had a productive and positive day.")
-    );
-
-    journal.InsertRight(
-        new WellnessNode(102, "Stressed",
-                         "I felt stressed because of my studies.")
-    );
-
-    journal.InsertRight(
-        new WellnessNode(103, "Relaxed",
-                         "I spent some time relaxing and reading.")
-    );
-
-    int choice;
-    int id;
-    string mood;
-    string note;
+    int choice, id;
+    string title;
 
     do
     {
         cout << "\n====================================\n";
-        cout << "     MENTAL HEALTH MANAGEMENT\n";
-        cout << "       WELLNESS JOURNAL SYSTEM\n";
+        cout << "      LIBRARY MANAGEMENT SYSTEM\n";
         cout << "====================================\n";
 
-        cout << "1. Display Current Journal Entry\n";
-        cout << "2. Move to Next Entry\n";
-        cout << "3. Move to Previous Entry\n";
-        cout << "4. Insert New Entry at the End\n";
-        cout << "5. Insert Entry After Current Entry\n";
-        cout << "6. Remove Current Entry\n";
-        cout << "7. Display Journal (Oldest to Newest)\n";
-        cout << "8. Display Journal (Newest to Oldest)\n";
+        cout << "1. Display Current Book\n";
+        cout << "2. Move to Next Book\n";
+        cout << "3. Move to Previous Book\n";
+        cout << "4. Insert Book at the End\n";
+        cout << "5. Insert Book After Current Book\n";
+        cout << "6. Remove Current Book\n";
+        cout << "7. Display Session from First to Last\n";
+        cout << "8. Display Session from Last to First\n";
         cout << "9. Exit\n";
 
-        cout << "====================================\n";
-        cout << "Enter your choice: ";
+        cout << "\nEnter your choice: ";
+        cin >> choice;
 
-        if (!(cin >> choice))
+        if (cin.fail())
         {
-            cout << "Invalid input! Please enter a number.\n";
-
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
+            cout << "Invalid input! Enter a number.\n";
             continue;
         }
-
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
         switch (choice)
         {
             case 1:
-                journal.DisplayCurrent();
+                session.PrintCurrent();
                 break;
 
             case 2:
-                journal.Next();
-                journal.DisplayCurrent();
+                session.Next();
                 break;
 
             case 3:
-                journal.Previous();
-                journal.DisplayCurrent();
+                session.Previous();
                 break;
 
             case 4:
-                cout << "Enter Entry ID: ";
+                cout << "Enter Book ID: ";
                 cin >> id;
+
                 cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
-                cout << "Enter your mood: ";
-                getline(cin, mood);
+                cout << "Enter Book Title: ";
+                getline(cin, title);
 
-                cout << "Enter your journal note: ";
-                getline(cin, note);
-
-                journal.InsertRight(
-                    new WellnessNode(id, mood, note)
-                );
+                session.InsertRight(new dNode(id, title));
                 break;
 
             case 5:
-                cout << "Enter Entry ID: ";
+                cout << "Enter Book ID: ";
                 cin >> id;
+
                 cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
-                cout << "Enter your mood: ";
-                getline(cin, mood);
+                cout << "Enter Book Title: ";
+                getline(cin, title);
 
-                cout << "Enter your journal note: ";
-                getline(cin, note);
-
-                journal.InsertAfterCurrent(
-                    new WellnessNode(id, mood, note)
-                );
+                session.InsertAfterCurrent(new dNode(id, title));
                 break;
 
             case 6:
             {
-                WellnessNode* removed = journal.RemoveCurrent();
+                dNode* removed = session.RemoveCurrent();
 
                 if (removed != nullptr)
                 {
-                    cout << "Removed Entry ID: "
-                         << removed->entryID << endl;
+                    cout << "Removed Book: "
+                         << removed->title << endl;
 
                     delete removed;
                 }
@@ -126,20 +93,19 @@ int main()
             }
 
             case 7:
-                journal.DisplayForward();
+                session.PrintForward();
                 break;
 
             case 8:
-                journal.DisplayBackward();
+                session.PrintBackward();
                 break;
 
             case 9:
-                cout << "\nExiting Mental Health Journal System.\n";
-                cout << "Thank you for using the system!\n";
+                cout << "Exiting Library Management System...\n";
                 break;
 
             default:
-                cout << "Invalid choice! Please select 1-9.\n";
+                cout << "Invalid choice! Please try again.\n";
         }
 
     } while (choice != 9);
